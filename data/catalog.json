@@ -1,0 +1,14 @@
+{
+  "TW-GPS-01": {"name": "Trailblazer GPS Watch", "brand": "Kestrel", "category": "electronics", "current_price": 249.00},
+  "AD-JKT-M": {"name": "Alpine Down Jacket", "brand": "Kestrel", "category": "apparel", "current_price": 189.00},
+  "RT-SOCK-3": {"name": "Ridge Trail Socks (3-pack)", "brand": "Kestrel", "category": "apparel", "current_price": 24.00},
+  "SM-30L": {"name": "Summit 30L Daypack", "brand": "Kestrel", "category": "packs", "current_price": 69.00},
+  "CL-RAIN-S": {"name": "Clearance Rain Shell", "brand": "Kestrel", "category": "apparel", "current_price": 59.00, "final_sale": true},
+  "BC-4P": {"name": "Basecamp 4P Tent", "brand": "Kestrel", "category": "tents", "current_price": 429.00},
+  "EN-MUG-TI": {"name": "Engraved Titanium Mug", "brand": "Kestrel", "category": "custom", "current_price": 35.00, "custom": true},
+  "EM-STOVE": {"name": "Ember Camp Stove", "brand": "Kestrel", "category": "cooking", "current_price": 119.00},
+  "TR-SHOE-10": {"name": "Trail Runner Shoes", "brand": "Kestrel", "category": "footwear", "current_price": 140.00},
+  "HL-400": {"name": "Headlamp Pro 400", "brand": "Kestrel", "category": "electronics", "current_price": 59.00},
+  "GV-FILTER": {"name": "PureFlow Water Filter", "brand": "AquaPeak", "category": "water", "current_price": 45.00},
+  "SB-15": {"name": "Cirrus 15F Sleeping Bag", "brand": "Kestrel", "category": "sleep", "current_price": 159.00}
+}

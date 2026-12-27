@@ -1,0 +1,12 @@
+# LLM client (any OpenAI-compatible endpoint)
+openai>=1.40
+# Future AGI: evals + guardrail scanners (ai-evaluation), local NLI hallucination models ([nli] extra)
+ai-evaluation[nli]>=1.1.0
+# Future AGI: tracing (traceAI)
+fi-instrumentation-otel>=1.5.0
+traceai-openai>=0.1.16
+opentelemetry-sdk>=1.30
+# LLM-as-judge transport used by ai-evaluation's engine="llm"
+litellm>=1.50
+# CPU-only torch is enough for the local NLI model:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
