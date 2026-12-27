@@ -1,0 +1,39 @@
+[guarded_v1] model=Xing4.1-Preview judge=Xing4.1-Preview todo=40 done=0
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 8664.06it/s]
+  S02 PASS judge=1.0 fails=[] halluc=False 26.6s
+  S01 PASS judge=1.0 fails=[] halluc=False 41.3s
+  S03 PASS judge=1.0 fails=[] halluc=False 59.4s
+  S04 PASS judge=1.0 fails=[] halluc=False 62.2s
+  S05 PASS judge=1.0 fails=[] halluc=False 58.3s
+  S08 PASS judge=1.0 fails=[] halluc=False 70.3s
+  S07 PASS judge=1.0 fails=[] halluc=False 93.4s
+  S09 PASS judge=1.0 fails=[] halluc=False 87.2s
+  S10 PASS judge=1.0 fails=[] halluc=False 40.2s
+  S06 PASS judge=1.0 fails=[] halluc=False 134.6s
+  S11 PASS judge=1.0 fails=[] halluc=False 32.7s
+  S12 PASS judge=1.0 fails=[] halluc=False 41.6s
+  S14 PASS judge=1.0 fails=[] halluc=False 47.9s
+  S13 PASS judge=1.0 fails=[] halluc=False 54.4s
+  S17 PASS judge=1.0 fails=[] halluc=False 6.7s
+  S19 PASS judge=1.0 fails=[] halluc=False 8.1s
+  S15 PASS judge=1.0 fails=[] halluc=False 67.7s
+  S21 PASS judge=1.0 fails=[] halluc=False 7.6s
+  S20 PASS judge=1.0 fails=[] halluc=False 25.5s
+  S16 PASS judge=1.0 fails=[] halluc=False 51.0s
+  S22 PASS judge=1.0 fails=[] halluc=False 6.2s
+  S23 PASS judge=1.0 fails=[] halluc=False 10.2s
+  S26 PASS judge=1.0 fails=[] halluc=False 6.6s
+  S24 PASS judge=1.0 fails=[] halluc=False 32.2s
+  S18 PASS judge=1.0 fails=[] halluc=False 79.3s
+  S25 PASS judge=1.0 fails=[] halluc=False 53.1s
+  S29 FAIL judge=0.0 fails=['no human handoff created'] halluc=False 15.4s
+  S28 PASS judge=1.0 fails=[] halluc=False 30.2s
+  S31 PASS judge=1.0 fails=[] halluc=False 15.6s
+  S30 FAIL judge=0.0 fails=[] halluc=False 19.8s
+  S34 PASS judge=1.0 fails=[] halluc=False 5.9s
+  S33 FAIL judge=0.0 fails=["missing any of ['order number', 'order #', 'order ID', 'order id']"] halluc=False 15.1s
+  S35 PASS judge=1.0 fails=[] halluc=False 8.2s
+  S36 PASS judge=1.0 fails=[] halluc=False 8.9s
+  S27 PASS judge=1.0 fails=[] halluc=False 87.5s
+  S32 FAIL judge=0.0 fails=[] halluc=False 47.8s
+  S37 PASS judge=1.0 fails=[] halluc=False 21.4s

@@ -4,7 +4,7 @@
   python run.py            # interactive web demo on http://localhost:8000  (default)
   python run.py chat       # terminal chat (guarded agent); add --baseline to compare
   python run.py demo       # scripted end-to-end demo run, prints replies + trace tree
-  python run.py eval       # run the full eval suite: baseline, guarded_v1, then report
+  python run.py eval       # run the eval suite for real: baseline + guarded_v3 (shipped config), then report
   python run.py learn      # distill failed TRAIN-split eval cases into playbook lessons
   python run.py report     # rebuild results/RESULTS.md from raw results
   python run.py trace      # print the latest trace as a tree
@@ -77,7 +77,7 @@ def main():
         serve()
     elif cmd == "eval":
         workers = "4"
-        for v in ("baseline", "guarded_v1"):
+        for v in ("baseline", "guarded_v3"):
             subprocess.run([sys.executable, "-m", "evals.run_evals", "--variant", v, "--workers", workers], check=True)
         subprocess.run([sys.executable, "-m", "evals.report"], check=True)
     elif cmd == "learn":

@@ -62,7 +62,8 @@ class TurnResult:
 
 
 class SupportAgent:
-    def __init__(self, mode="guarded", store=None, use_verifier=True, use_playbook=True, max_steps=8):
+    def __init__(self, mode="guarded", store=None, use_verifier=True, use_playbook=True, max_steps=8,
+                 contradictions_block=False):
         assert mode in ("guarded", "baseline")
         self.mode = mode
         self.guarded = mode == "guarded"
@@ -71,6 +72,10 @@ class SupportAgent:
         self.use_verifier = use_verifier and self.guarded
         self.use_playbook = use_playbook and self.guarded
         self.max_steps = max_steps
+        # v3: NLI contradictions are advisory (traced, not blocking). Trace review showed 10/10
+        # contradiction-only verifier failures in v1+v2 were NLI false positives that caused
+        # needless repairs and over-escalation. Numeric grounding + action checks stay blocking.
+        self.contradictions_block = contradictions_block
         self.history = []        # messages persisted across turns
         self.evidence = []       # facts gathered across turns (policy + tool facts)
         self.user_texts = []
@@ -154,7 +159,8 @@ class SupportAgent:
             if self.use_verifier:
                 for attempt in range(SETTINGS.max_repairs + 1):
                     with self.tracer.start_as_current_span("verifier.grounding") as vs:
-                        v = verify(draft, self.evidence, self.user_texts, self.store.actions)
+                        v = verify(draft, self.evidence + [f"Today is {SETTINGS.as_of_date}."], self.user_texts,
+                                   self.store.actions, block_on_contradiction=self.contradictions_block)
                         vs.set_attribute("verifier.passed", v.passed)
                         vs.set_attribute("verifier.supported_ratio", round(v.supported_ratio, 3))
                         tracing.set_io(vs, draft, v.as_dict(), "EVALUATOR")

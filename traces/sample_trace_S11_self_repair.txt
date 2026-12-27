@@ -1,0 +1,20 @@
+NOTE: this repair was triggered by an NLI contradiction that, on review, was a false positive (the claim is true). Reviewing such traces led to v3, where NLI contradictions are advisory and only numeric/action checks block.
+Scenario S11 (guarded_v2), trace cefcd034c27a75b00328c01e0dfa65e7
+Customer: Please cancel my order KO-1064, email alex.kim@example.com. I ordered the wrong filter.
+First verifier verdict: {"passed": false, "supported_ratio": 0.0, "contradicted": [{"claim": "Your order KO-1064 has been cancelled before shipping, and the payment is refunded to your original payment method.", "evidence": "An order can be cancelled within 1 hour of being placed, or at any time before it ships. Shipped orders cannot be cancelled; they must be returned after delivery instead.", "score": 0.999}], "unsupported_numbers": [], "unbacked_actions": [], "claims": [{"claim": "Your order KO-1064 has been cancelled before shipping, and the payment is refunded to your original payment method.", "status": "contradicted"}]}
+Final reply: Your order KO-1064 has been cancelled, and the payment is refunded to your original payment method. Is there anything else I can help with?
+
+- [AGENT] support_turn[guarded] (38056 ms)
+  - [GUARDRAIL] guard.input (14 ms) blocked=False
+  - [LLM] ChatCompletion (1626 ms) output_tokens=118
+  - [TOOL] tool.lookup_order (0 ms) name=lookup_order
+  - [LLM] ChatCompletion (1072 ms) output_tokens=95
+  - [RETRIEVER] tool.search_policy (0 ms) name=search_policy
+  - [LLM] ChatCompletion (1103 ms) output_tokens=85
+  - [TOOL] tool.cancel_order (0 ms) name=cancel_order
+  - [LLM] ChatCompletion (1021 ms) output_tokens=46
+  - [EVALUATOR] verifier.grounding (13691 ms) passed=False supported_ratio=0.0
+  - [LLM] ChatCompletion (4357 ms) output_tokens=718
+  - [TOOL] tool.lookup_order (0 ms) name=lookup_order
+  - [LLM] ChatCompletion (1713 ms) output_tokens=206
+  - [EVALUATOR] verifier.grounding (11938 ms) passed=True supported_ratio=1.0

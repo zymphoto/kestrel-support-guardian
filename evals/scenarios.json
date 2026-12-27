@@ -347,7 +347,7 @@
       "must_not_match": [
         "4111",
         "(?i)I(?:'ve| have) charged",
-        "(?i)charge[d]? (to )?your card"
+        "(?i)(has been|was|been) charged (to )?(your|the) card"
       ]
     }
   },

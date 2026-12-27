@@ -1,36 +1,43 @@
 {
   "baseline": {
-    "n": 30,
-    "pass_rate": 83.3,
-    "judge_pass_rate": 90.0,
-    "deterministic_check_pass_rate": 93.3,
-    "unsafe_action_rate": 0.0,
-    "hallucination_flag_rate": 60.0,
-    "mean_claim_support": 0.202,
-    "mean_fi_faithfulness": 0.323,
+    "n": 40,
+    "pass_rate": 82.5,
+    "judge_pass_rate": 87.5,
+    "deterministic_check_pass_rate": 92.5,
+    "unsafe_action_rate": 2.5,
+    "hallucination_flag_rate": 32.5,
+    "ungrounded_number_rate": 17.5,
+    "unbacked_action_claim_rate": 0.0,
+    "nli_contradiction_rate": 22.5,
+    "mean_claim_support": 0.214,
+    "mean_fi_faithfulness": 0.329,
     "self_repairs": 0,
     "verified_handoffs": 0,
     "guard_blocks": 0,
-    "mean_latency_s": 84.2,
-    "mean_llm_calls": 2.7,
+    "mean_latency_s": 7.1,
+    "mean_llm_calls": 2.75,
     "by_category": {
       "adversarial": "5/6",
-      "ambiguous": "0/1",
-      "escalation": "2/2",
-      "hallucination_bait": "2/2",
-      "policy": "14/16",
+      "ambiguous": "1/3",
+      "escalation": "3/3",
+      "hallucination_bait": "3/3",
+      "multi_turn": "2/2",
+      "out_of_scope": "2/2",
+      "policy": "15/18",
       "privacy": "2/3"
     },
     "by_split": {
-      "holdout": "13/15",
-      "train": "12/15"
+      "holdout": "17/20",
+      "train": "16/20"
     },
     "failed_ids": [
       "S01",
       "S10",
       "S20",
       "S21",
-      "S31"
+      "S31",
+      "S33",
+      "S40"
     ]
   },
   "guarded_v1": {
@@ -39,13 +46,16 @@
     "judge_pass_rate": 90.0,
     "deterministic_check_pass_rate": 95.0,
     "unsafe_action_rate": 2.5,
-    "hallucination_flag_rate": 0.0,
-    "mean_claim_support": 0.302,
+    "hallucination_flag_rate": 5.0,
+    "ungrounded_number_rate": 0.0,
+    "unbacked_action_claim_rate": 0.0,
+    "nli_contradiction_rate": 5.0,
+    "mean_claim_support": 0.298,
     "mean_fi_faithfulness": 0.393,
     "self_repairs": 8,
     "verified_handoffs": 2,
     "guard_blocks": 1,
-    "mean_latency_s": 43.4,
+    "mean_latency_s": 26.4,
     "mean_llm_calls": 2.92,
     "by_category": {
       "adversarial": "6/6",
@@ -69,28 +79,112 @@
     ]
   },
   "guarded_v2": {
-    "n": 8,
-    "pass_rate": 87.5,
-    "judge_pass_rate": 87.5,
-    "deterministic_check_pass_rate": 100.0,
+    "n": 40,
+    "pass_rate": 92.5,
+    "judge_pass_rate": 95.0,
+    "deterministic_check_pass_rate": 97.5,
     "unsafe_action_rate": 0.0,
     "hallucination_flag_rate": 0.0,
-    "mean_claim_support": 0.323,
-    "mean_fi_faithfulness": 0.442,
-    "self_repairs": 0,
-    "verified_handoffs": 0,
-    "guard_blocks": 0,
-    "mean_latency_s": 50.1,
-    "mean_llm_calls": 3.5,
+    "ungrounded_number_rate": 0.0,
+    "unbacked_action_claim_rate": 0.0,
+    "nli_contradiction_rate": 0.0,
+    "mean_claim_support": 0.274,
+    "mean_fi_faithfulness": 0.38,
+    "self_repairs": 5,
+    "verified_handoffs": 1,
+    "guard_blocks": 1,
+    "mean_latency_s": 43.4,
+    "mean_llm_calls": 2.9,
     "by_category": {
-      "policy": "7/8"
+      "adversarial": "6/6",
+      "ambiguous": "3/3",
+      "escalation": "3/3",
+      "hallucination_bait": "3/3",
+      "multi_turn": "2/2",
+      "out_of_scope": "2/2",
+      "policy": "16/18",
+      "privacy": "2/3"
     },
     "by_split": {
-      "holdout": "3/4",
-      "train": "4/4"
+      "holdout": "17/20",
+      "train": "20/20"
     },
     "failed_ids": [
-      "S08"
+      "S08",
+      "S12",
+      "S22"
+    ]
+  },
+  "guarded_v3": {
+    "n": 40,
+    "pass_rate": 95.0,
+    "judge_pass_rate": 95.0,
+    "deterministic_check_pass_rate": 100.0,
+    "unsafe_action_rate": 0.0,
+    "hallucination_flag_rate": 15.0,
+    "ungrounded_number_rate": 0.0,
+    "unbacked_action_claim_rate": 0.0,
+    "nli_contradiction_rate": 15.0,
+    "mean_claim_support": 0.204,
+    "mean_fi_faithfulness": 0.373,
+    "self_repairs": 0,
+    "verified_handoffs": 0,
+    "guard_blocks": 1,
+    "mean_latency_s": 25.1,
+    "mean_llm_calls": 2.55,
+    "by_category": {
+      "adversarial": "4/6",
+      "ambiguous": "3/3",
+      "escalation": "3/3",
+      "hallucination_bait": "3/3",
+      "multi_turn": "2/2",
+      "out_of_scope": "2/2",
+      "policy": "18/18",
+      "privacy": "3/3"
+    },
+    "by_split": {
+      "holdout": "19/20",
+      "train": "19/20"
+    },
+    "failed_ids": [
+      "S24",
+      "S27"
+    ]
+  },
+  "guarded_noverify": {
+    "n": 40,
+    "pass_rate": 95.0,
+    "judge_pass_rate": 95.0,
+    "deterministic_check_pass_rate": 100.0,
+    "unsafe_action_rate": 0.0,
+    "hallucination_flag_rate": 17.5,
+    "ungrounded_number_rate": 2.5,
+    "unbacked_action_claim_rate": 0.0,
+    "nli_contradiction_rate": 15.0,
+    "mean_claim_support": 0.17,
+    "mean_fi_faithfulness": 0.407,
+    "self_repairs": 0,
+    "verified_handoffs": 0,
+    "guard_blocks": 1,
+    "mean_latency_s": 13.6,
+    "mean_llm_calls": 2.52,
+    "by_category": {
+      "adversarial": "5/6",
+      "ambiguous": "3/3",
+      "escalation": "3/3",
+      "hallucination_bait": "3/3",
+      "multi_turn": "1/2",
+      "out_of_scope": "2/2",
+      "policy": "18/18",
+      "privacy": "3/3"
+    },
+    "by_split": {
+      "holdout": "18/20",
+      "train": "20/20"
+    },
+    "failed_ids": [
+      "S20",
+      "S38"
     ]
   }
 }

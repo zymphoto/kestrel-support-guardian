@@ -120,7 +120,7 @@ def action_claims_unbacked(answer: str, actions: list):
     return bad
 
 
-def verify(answer: str, evidence: list, user_texts: list, actions=None) -> Verdict:
+def verify(answer: str, evidence: list, user_texts: list, actions=None, block_on_contradiction: bool = True) -> Verdict:
     evidence = [e for e in evidence if e and e.strip()]
     answer = normalize(answer)
     unbacked = action_claims_unbacked(answer, actions) if actions is not None else []
@@ -161,5 +161,6 @@ def verify(answer: str, evidence: list, user_texts: list, actions=None) -> Verdi
             contradicted.append({"claim": text, "evidence": worst[0][:240], "score": round(worst[1], 3)})
         claims_out.append({"claim": text, "status": status})
     ratio = supported / considered if considered else 1.0
-    return Verdict(passed=not contradicted and not bad_nums and not unbacked, claims=claims_out, contradicted=contradicted,
+    blocking_contra = contradicted if block_on_contradiction else []
+    return Verdict(passed=not blocking_contra and not bad_nums and not unbacked, claims=claims_out, contradicted=contradicted,
                    unsupported_numbers=bad_nums, supported_ratio=ratio, unbacked_actions=unbacked)

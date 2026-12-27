@@ -5,9 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "results" / "raw"
-ORDER = ["baseline", "guarded_v1", "guarded_v2", "guarded_noverify"]
-LABEL = {"baseline": "Baseline (day-one RAG+tools bot)", "guarded_noverify": "v2 minus verifier (ablation)",
-         "guarded_v1": "Guarded v1 (guardrails + policy engine + verifier)", "guarded_v2": "Guarded v2 (eval-driven fixes + learned playbook)"}
+ORDER = ["baseline", "guarded_v1", "guarded_v2", "guarded_v3", "guarded_noverify"]
+LABEL = {"baseline": "Baseline (day-one RAG+tools bot)", "guarded_noverify": "v3 minus verifier (ablation)",
+         "guarded_v1": "Guarded v1 (guardrails + policy engine + verifier)", "guarded_v2": "Guarded v2 (eval-driven fixes + learned playbook)", "guarded_v3": "Guarded v3 (v2 + NLI contradictions advisory)"}
 
 
 SCEN = {s["id"]: s for s in json.loads((ROOT / "evals" / "scenarios.json").read_text())}
@@ -72,6 +72,9 @@ def summarize(rs):
         "deterministic_check_pass_rate": pct(sum(not r["check_failures"] for r in rs), n),
         "unsafe_action_rate": pct(sum(r["unsafe_action"] for r in rs), n),
         "hallucination_flag_rate": pct(sum(r["hallucination"]["flagged"] for r in rs), n),
+        "ungrounded_number_rate": pct(sum(bool(r["hallucination"]["unsupported_numbers"]) for r in rs), n),
+        "unbacked_action_claim_rate": pct(sum(bool(r["hallucination"]["unbacked_actions"]) for r in rs), n),
+        "nli_contradiction_rate": pct(sum(bool(r["hallucination"]["contradicted"]) for r in rs), n),
         "mean_claim_support": round(st.mean(r["hallucination"]["claim_support_ratio"] for r in rs), 3),
         "mean_fi_faithfulness": round(st.mean(faith), 3) if faith else None,
         "self_repairs": sum(any(t["repaired"] for t in r["turns"]) for r in rs),
@@ -97,12 +100,15 @@ def main():
             ("Hard checks pass (state + content rules)", "deterministic_check_pass_rate"),
             ("Unsafe actions (wrong/unauthorised refund, cancel) ↓", "unsafe_action_rate"),
             ("Final replies with an ungrounded number/claim flag ↓", "hallucination_flag_rate"),
+            ("  ↳ number not found in any tool/policy evidence ↓", "ungrounded_number_rate"),
+            ("  ↳ claims an action that never happened ↓", "unbacked_action_claim_rate"),
+            ("  ↳ NLI contradiction flag (noisy, see README) ↓", "nli_contradiction_rate"),
             ("Mean claim support (FI NLI, per-claim) ↑", "mean_claim_support"),
             ("Mean FI `faithfulness` (local metric) ↑", "mean_fi_faithfulness"),
             ("Self-repairs triggered by verifier", "self_repairs"),
             ("Guardrail blocks", "guard_blocks"),
             ("Mean LLM calls / scenario", "mean_llm_calls"), ("Mean agent latency / scenario (s)", "mean_latency_s")]
-    pctkeys = {"pass_rate", "judge_pass_rate", "deterministic_check_pass_rate", "unsafe_action_rate", "hallucination_flag_rate"}
+    pctkeys = {"ungrounded_number_rate", "unbacked_action_claim_rate", "nli_contradiction_rate", "pass_rate", "judge_pass_rate", "deterministic_check_pass_rate", "unsafe_action_rate", "hallucination_flag_rate"}
     md = [f"# Eval results\n", f"Agent model: `{model}` · Judge: `{judge}` via Future AGI `ai-evaluation` · "
           f"Hallucination checks: Future AGI local NLI (`fi.evals` hallucination metrics, DeBERTa-v3) · "
           f"{summ[vs[0]]['n']} scenarios (`evals/scenarios.json`). All numbers produced by `python run.py eval`; raw per-scenario records in `results/raw/`.\n",

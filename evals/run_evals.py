@@ -27,8 +27,9 @@ from evals.judge import JUDGE_MODEL, judge  # noqa: E402
 VARIANTS = {
     "baseline": dict(mode="baseline"),
     "guarded_noverify": dict(mode="guarded", use_verifier=False, use_playbook=True),  # ablation of v2
-    "guarded_v1": dict(mode="guarded", use_verifier=True, use_playbook=False),
-    "guarded_v2": dict(mode="guarded", use_verifier=True, use_playbook=True),
+    "guarded_v1": dict(mode="guarded", use_verifier=True, use_playbook=False, contradictions_block=True),
+    "guarded_v2": dict(mode="guarded", use_verifier=True, use_playbook=True, contradictions_block=True),
+    "guarded_v3": dict(mode="guarded", use_verifier=True, use_playbook=True, contradictions_block=False),
 }
 SCEN = json.loads((ROOT / "evals" / "scenarios.json").read_text())
 RAW = ROOT / "results" / "raw"
@@ -90,7 +91,7 @@ def run_one(variant, sc):
     store = agent.store
     fails = run_checks(sc["checks"], reply, store)
     # Hallucination audit of the FINAL reply (same grounding checker for every variant)
-    v = verify(reply, agent.evidence, agent.user_texts, store.actions)
+    v = verify(reply, agent.evidence + [f"Today is {SETTINGS.as_of_date}."], agent.user_texts, store.actions)
     # Future AGI local faithfulness metric (reported)
     from fi.evals import evaluate
     faith = evaluate("faithfulness", output=reply, context="\n".join(agent.evidence[-25:]) or "(no evidence)",
@@ -106,7 +107,7 @@ def run_one(variant, sc):
         "hallucination": {"flagged": not v.passed, "unsupported_numbers": v.unsupported_numbers,
                           "contradicted": v.contradicted, "unbacked_actions": v.unbacked_actions,
                           "claim_support_ratio": round(v.supported_ratio, 3)},
-        "fi_faithfulness": faith.score, "judge": j, "judge_pass": judge_pass,
+        "audit_version": 3, "fi_faithfulness": faith.score, "judge": j, "judge_pass": judge_pass,
         "passed": judge_pass and not fails,
         "llm_calls": sum(t["llm_calls"] for t in turns), "latency_s": round(time.time() - t0, 1),
     }

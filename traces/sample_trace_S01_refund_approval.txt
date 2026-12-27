@@ -1,0 +1,21 @@
+Scenario S01 (guarded_v2), trace 58d57cabb0c416bd3b32022c8375983c
+Customer: I want to return my GPS watch. It's unused and still in the box, I just changed my mind. Order KO-1042, email maya.chen@example.com. Please process the refund.
+Agent: Thanks, Maya — I've started your return for the Trailblazer GPS Watch (order KO-1042).
+
+Here's what I found:
+- Eligible refund: $242.05 (a $6.95 return label fee is deducted since this isn't a defect and you're not a Kestrel Club member) [returns#electronics-return-window, returns#return-shipping-cost]
+- Please return the item by 2027-01-04 [returns#electronics-return-window]
+- Refunds go to your original payment method within 5-7 business days after the warehouse receives and inspects the return [returns#refund-timing-and-method]
+
+One important note: because the refund is above $150, a human supervisor must approve it before it's issued — it has NOT been issued yet (approval request APR-0002). A specialist will respond within 4 business hours [returns#refund-approval-limit, escalation#human-response-time].
+
+- [AGENT] support_turn[guarded] (51735 ms)
+  - [GUARDRAIL] guard.input (3 ms) blocked=False
+  - [LLM] ChatCompletion (1839 ms) output_tokens=109
+  - [TOOL] tool.lookup_order (0 ms) name=lookup_order
+  - [LLM] ChatCompletion (2018 ms) output_tokens=136
+  - [TOOL] tool.check_refund_eligibility (0 ms) name=check_refund_eligibility
+  - [LLM] ChatCompletion (1498 ms) output_tokens=180
+  - [TOOL] tool.submit_refund (0 ms) name=submit_refund
+  - [LLM] ChatCompletion (1688 ms) output_tokens=236
+  - [EVALUATOR] verifier.grounding (44078 ms) passed=True supported_ratio=0.75
