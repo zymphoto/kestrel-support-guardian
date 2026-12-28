@@ -32,6 +32,8 @@ Kestrel Support Guardian handles orders, returns, refunds, price adjustments, ca
 
 ## Architecture
 
+![Architecture](docs/architecture.png)
+
 ```mermaid
 flowchart TD
     U[Customer message] --> G{Input guardrail<br/>Future AGI scanners}
