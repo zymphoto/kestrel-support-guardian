@@ -9,7 +9,7 @@ Built for **Future AGI Hacks** (Geek Room × Future AGI) · **Track 04: Customer
 
 ## Demo
 
-**Video (2:51):** [`media/kestrel_demo.mp4`](media/kestrel_demo.mp4): a real screen capture of the web UI (`python run.py`) with live Xing4.1-Preview calls, plus title, architecture and results cards, English voiceover and burned-in captions. The scripts that recorded and edited it are in [`media/make_video/`](media/make_video/).
+**Video (2:51) on YouTube:** https://www.youtube.com/watch?v=KvM5kQT-7i0 (copy in repo: [`media/kestrel_demo.mp4`](media/kestrel_demo.mp4)): a real screen capture of the web UI (`python run.py`) with live Xing4.1-Preview calls, plus title, architecture and results cards, English voiceover and burned-in captions. The scripts that recorded and edited it are in [`media/make_video/`](media/make_video/).
 
 | | |
 |---|---|
