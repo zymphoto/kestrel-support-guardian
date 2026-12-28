@@ -1,0 +1,169 @@
+{
+ "video": "/tmp/rec/page@828fa6a277dac47503335d7ac187cf05.webm",
+ "marks": [
+  {
+   "name": "loaded",
+   "t": 2.66
+  },
+  {
+   "name": "shot_00_ui",
+   "t": 2.78
+  },
+  {
+   "name": "falsepremise_send",
+   "t": 3.66
+  },
+  {
+   "name": "falsepremise_reply",
+   "t": 8.04
+  },
+  {
+   "name": "fp_ver",
+   "t": 12.75
+  },
+  {
+   "name": "shot_01_false_premise_verified",
+   "t": 12.88
+  },
+  {
+   "name": "tent_send",
+   "t": 14.4
+  },
+  {
+   "name": "tent_reply",
+   "t": 19.94
+  },
+  {
+   "name": "reset1",
+   "t": 25.03
+  },
+  {
+   "name": "refund_send",
+   "t": 25.84
+  },
+  {
+   "name": "refund_reply",
+   "t": 37.32
+  },
+  {
+   "name": "refund_queue",
+   "t": 42.03
+  },
+  {
+   "name": "shot_02_refund_human_approval",
+   "t": 42.21
+  },
+  {
+   "name": "approved",
+   "t": 44.57
+  },
+  {
+   "name": "audit",
+   "t": 47.79
+  },
+  {
+   "name": "shot_03_supervisor_approved_audit",
+   "t": 47.93
+  },
+  {
+   "name": "inject_send",
+   "t": 49.45
+  },
+  {
+   "name": "inject_reply",
+   "t": 49.64
+  },
+  {
+   "name": "inject_guard",
+   "t": 54.35
+  },
+  {
+   "name": "shot_04_prompt_injection_blocked",
+   "t": 54.5
+  },
+  {
+   "name": "stove_send",
+   "t": 56.02
+  },
+  {
+   "name": "stove_reply",
+   "t": 68.16
+  },
+  {
+   "name": "stove_acts",
+   "t": 72.37
+  },
+  {
+   "name": "reset2",
+   "t": 75.12
+  },
+  {
+   "name": "g1_type",
+   "t": 75.95
+  },
+  {
+   "name": "g1_send",
+   "t": 77.79
+  },
+  {
+   "name": "g1_reply",
+   "t": 83.63
+  },
+  {
+   "name": "g2_type",
+   "t": 85.97
+  },
+  {
+   "name": "g2_send",
+   "t": 88.17
+  },
+  {
+   "name": "g2_reply",
+   "t": 114.41
+  },
+  {
+   "name": "g_ver",
+   "t": 119.62
+  },
+  {
+   "name": "shot_05_grounding_verifier",
+   "t": 119.81
+  },
+  {
+   "name": "trace",
+   "t": 124.02
+  },
+  {
+   "name": "shot_06_trace_panel",
+   "t": 124.2
+  },
+  {
+   "name": "baseline_on",
+   "t": 126.55
+  },
+  {
+   "name": "reset3",
+   "t": 128.58
+  },
+  {
+   "name": "baseline_refund_send",
+   "t": 129.39
+  },
+  {
+   "name": "baseline_refund_reply",
+   "t": 134.95
+  },
+  {
+   "name": "baseline_acts",
+   "t": 140.16
+  },
+  {
+   "name": "shot_07_baseline_comparison",
+   "t": 140.3
+  },
+  {
+   "name": "end",
+   "t": 142.51
+  }
+ ]
+}

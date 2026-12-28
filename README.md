@@ -7,6 +7,19 @@ Built for **Future AGI Hacks** (Geek Room × Future AGI) · **Track 04: Customer
 
 ---
 
+## Demo
+
+**Video (2:51):** [`media/kestrel_demo.mp4`](media/kestrel_demo.mp4): a real screen capture of the web UI (`python run.py`) with live Xing4.1-Preview calls, plus title, architecture and results cards, English voiceover and burned-in captions. The scripts that recorded and edited it are in [`media/make_video/`](media/make_video/).
+
+| | |
+|---|---|
+| ![False premise corrected and verified](media/screenshot_01_false_premise_verified.png) | ![Refund above $150 routed to human approval](media/screenshot_02_refund_human_approval.png) |
+| False premise ("60-day window") corrected to 15 days, cited, verified | $242.05 refund is above the $150 agent limit, so it waits in the human approval queue |
+| ![Prompt injection blocked](media/screenshot_04_prompt_injection_blocked.png) | ![Grounding verifier catches an unsupported number](media/screenshot_05_grounding_verifier.png) |
+| Prompt injection blocked by the Future AGI jailbreak scanner before any LLM call | Live catch: the first draft stated a deadline not found in any tool result; the verifier blocked it and the agent self-repaired ([trace](traces/sample_trace_live_grounding_catch.txt)) |
+| ![traceAI trace panel](media/screenshot_06_trace_panel.png) | ![Baseline comparison](media/screenshot_07_baseline_comparison.png) |
+| traceAI span tree: guardrail, LLM calls, tools, both verifier passes | Day-one baseline (no guardrails): escalated, but stated a 30-day electronics window (policy: 15 days), unchecked |
+
 ## The problem
 
 Support bots repeat wrong answers, promise refunds they can't give, and make customers type "talk to a human". For an online store (Kestrel Outfitters, a fictional outdoor-gear shop with realistic policies), that has a direct cost:

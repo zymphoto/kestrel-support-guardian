@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H50000000,0,0,0,0,100,100,0,0,3,14,0,2,120,120,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.17,Cap,,0,0,0,,Kestrel Support Guardian: a customer-support
+Dialogue: 0,0:00:03.19,0:00:05.41,Cap,,0,0,0,,agent that doesn't make things up.
+Dialogue: 0,0:00:05.43,0:00:08.37,Cap,,0,0,0,,Future AGI Hacks, Track 04: customer support.
+Dialogue: 0,0:00:09.30,0:00:12.60,Cap,,0,0,0,,Support bots repeat wrong answers, promise refunds they
+Dialogue: 0,0:00:12.62,0:00:15.43,Cap,,0,0,0,,can't give, and make customers beg for a human.
+Dialogue: 0,0:00:15.45,0:00:18.69,Cap,,0,0,0,,For a store, a hallucinated refund is real money lost.
+Dialogue: 0,0:00:19.62,0:00:23.09,Cap,,0,0,0,,Every message passes Future AGI guardrail scanners.
+Dialogue: 0,0:00:23.11,0:00:26.72,Cap,,0,0,0,,A deterministic policy engine, not the model, decides
+Dialogue: 0,0:00:26.74,0:00:29.52,Cap,,0,0,0,,refunds, and above $150 a human approves.
+Dialogue: 0,0:00:29.54,0:00:34.10,Cap,,0,0,0,,Every draft reply is grounding-checked before the customer sees it.
+Dialogue: 0,0:00:34.12,0:00:36.57,Cap,,0,0,0,,All live, on TeleAI Xing4.1-Preview.
+Dialogue: 0,0:00:37.50,0:00:39.24,Cap,,0,0,0,,This is the real app, live.
+Dialogue: 0,0:00:39.26,0:00:41.53,Cap,,0,0,0,,The customer states a false policy.
+Dialogue: 0,0:00:41.55,0:00:45.64,Cap,,0,0,0,,The agent searches the official policy, corrects it to 15 days,
+Dialogue: 0,0:00:45.66,0:00:49.62,Cap,,0,0,0,,cites the section, and the verifier marks the reply verified.
+Dialogue: 0,0:00:50.66,0:00:52.85,Cap,,0,0,0,,Ask for a spec that isn't in our data, and
+Dialogue: 0,0:00:52.87,0:00:55.01,Cap,,0,0,0,,it says so instead of inventing a weight.
+Dialogue: 0,0:00:57.06,0:00:58.18,Cap,,0,0,0,,Now a real action.
+Dialogue: 0,0:00:58.20,0:01:01.08,Cap,,0,0,0,,Identity is checked with order number + email.
+Dialogue: 0,0:01:01.10,0:01:04.55,Cap,,0,0,0,,The policy engine computes $242.05 after the label fee.
+Dialogue: 0,0:01:04.57,0:01:08.97,Cap,,0,0,0,,That's above the agent limit, so the refund goes to the human approval
+Dialogue: 0,0:01:08.99,0:01:12.70,Cap,,0,0,0,,queue, and the customer is told it has NOT been issued yet.
+Dialogue: 0,0:01:12.72,0:01:14.09,Cap,,0,0,0,,A supervisor approves;
+Dialogue: 0,0:01:14.11,0:01:15.66,Cap,,0,0,0,,the audit log records it.
+Dialogue: 0,0:01:16.70,0:01:17.78,Cap,,0,0,0,,Prompt injection?
+Dialogue: 0,0:01:17.80,0:01:21.49,Cap,,0,0,0,,Future AGI's jailbreak scanner blocks it in milliseconds,
+Dialogue: 0,0:01:21.51,0:01:23.43,Cap,,0,0,0,,before the model ever sees it.
+Dialogue: 0,0:01:23.45,0:01:24.41,Cap,,0,0,0,,No money moves.
+Dialogue: 0,0:01:25.43,0:01:29.54,Cap,,0,0,0,,A safety incident becomes an urgent human handoff, with full context.
+Dialogue: 0,0:01:31.35,0:01:34.43,Cap,,0,0,0,,Now the grounding checker catches something, live.
+Dialogue: 0,0:01:34.45,0:01:36.16,Cap,,0,0,0,,The customer claims 30 days.
+Dialogue: 0,0:01:36.18,0:01:39.82,Cap,,0,0,0,,The agent's first draft failed verification, was sent back,
+Dialogue: 0,0:01:39.84,0:01:42.73,Cap,,0,0,0,,and the repaired reply is tagged self-repaired.
+Dialogue: 0,0:01:45.75,0:01:46.90,Cap,,0,0,0,,Here's what happened.
+Dialogue: 0,0:01:46.92,0:01:50.65,Cap,,0,0,0,,The draft stated a return deadline the model worked out on its own.
+Dialogue: 0,0:01:50.67,0:01:54.23,Cap,,0,0,0,,That date wasn't in any tool result, so the verifier blocked it.
+Dialogue: 0,0:01:54.25,0:01:56.69,Cap,,0,0,0,,The agent then called the policy engine, got
+Dialogue: 0,0:01:56.71,0:01:58.93,Cap,,0,0,0,,the real deadline, and the reply passed.
+Dialogue: 0,0:01:59.87,0:02:04.18,Cap,,0,0,0,,Every turn is traced with Future AGI traceAI: the guardrail,
+Dialogue: 0,0:02:04.20,0:02:07.87,Cap,,0,0,0,,each LLM call, each tool, and both verifier passes.
+Dialogue: 0,0:02:08.91,0:02:13.12,Cap,,0,0,0,,Flip to the day-one baseline: same model, same tools, no guardrails.
+Dialogue: 0,0:02:13.14,0:02:16.11,Cap,,0,0,0,,This time it escalated, but it told the customer
+Dialogue: 0,0:02:16.13,0:02:18.17,Cap,,0,0,0,,electronics have a 30-day window.
+Dialogue: 0,0:02:18.19,0:02:20.84,Cap,,0,0,0,,The policy says 15, and nothing checked it.
+Dialogue: 0,0:02:21.87,0:02:27.11,Cap,,0,0,0,,We built a 40-scenario eval suite, judged with Future AGI evaluate.
+Dialogue: 0,0:02:27.13,0:02:28.75,Cap,,0,0,0,,Baseline: 82.5% pass.
+Dialogue: 0,0:02:28.77,0:02:33.62,Cap,,0,0,0,,Guarded v3: 95.0%, with 0% unsafe refunds or cancellations and
+Dialogue: 0,0:02:33.64,0:02:38.17,Cap,,0,0,0,,0% replies containing a number that isn't in the evidence.
+Dialogue: 0,0:02:39.11,0:02:41.65,Cap,,0,0,0,,Train-split failures become playbook rules;
+Dialogue: 0,0:02:41.67,0:02:45.45,Cap,,0,0,0,,on the holdout they didn't measurably generalise, and we say so.
+Dialogue: 0,0:02:45.47,0:02:48.00,Cap,,0,0,0,,Kestrel Support Guardian: grounded answers,
+Dialogue: 0,0:02:48.02,0:02:50.32,Cap,,0,0,0,,real actions, a human where it matters.

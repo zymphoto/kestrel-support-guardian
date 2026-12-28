@@ -1,0 +1,14 @@
+Live web-UI turn recorded for the demo video (guarded, Xing4.1-Preview, 2026-12-28).
+Customer: Great. Since it's unused electronics, I have 30 days to return it, right?
+First draft failed the grounding verifier (unsupported_numbers ['4','2027']: the deadline was computed by the model, not yet in any tool result); after self-repair the agent called check_refund_eligibility and the re-verified reply passed.
+
+- [AGENT] support_turn[guarded] (26122 ms)
+  - [GUARDRAIL] guard.input (9 ms) blocked=False
+  - [LLM] ChatCompletion (2621 ms) output_tokens=53
+  - [RETRIEVER] tool.search_policy (0 ms) name=search_policy
+  - [LLM] ChatCompletion (1918 ms) output_tokens=240
+  - [EVALUATOR] verifier.grounding (5988 ms) passed=False supported_ratio=0.5
+  - [LLM] ChatCompletion (3968 ms) output_tokens=465
+  - [TOOL] tool.check_refund_eligibility (0 ms) name=check_refund_eligibility
+  - [LLM] ChatCompletion (2798 ms) output_tokens=291
+  - [EVALUATOR] verifier.grounding (8453 ms) passed=True supported_ratio=0.333
